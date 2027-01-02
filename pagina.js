@@ -1,7 +1,7 @@
 const q=s=>document.querySelector(s),v=q('#mueve'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,ahorra=quieto||navigator.connection?.saveData,botones=[...document.querySelectorAll('.temas button')];
 v.addEventListener('playing',()=>v.classList.add('va'));
 function pon(b){const k=b.dataset.k;viste(k);botones.forEach(x=>x.setAttribute('aria-pressed',x===b));document.documentElement.style.setProperty('--ac',b.dataset.c);q('#nombre').textContent=b.title;v.classList.remove('va');q('#app').src='i/'+k+'-app.webp';q('#luz').src='i/'+k+'-luz.webp';{const o=new Image();o.onload=()=>{if(b.getAttribute('aria-pressed')==='true')document.documentElement.style.setProperty('--oleo','url('+o.src+')')};o.src='i/'+k+'-oleo.webp'}if(k==='tipazos'){v.pause();v.removeAttribute('src');v.load()}else if(!ahorra){v.src='i/'+k+'.mp4';v.play().catch(()=>{})}}
-q('#ver-team').onclick=()=>{pon(q('[data-k=tipazos]'));q('.tel').scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'})};
+if(q('#ver-team'))q('#ver-team').onclick=()=>{pon(q('[data-k=tipazos]'));q('.tel').scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'})};
 botones.forEach(b=>b.addEventListener('click',()=>pon(b)));
 if(!ahorra){v.src='i/jabali.mp4';v.play().catch(()=>{})}
 // El video descansa cuando el telefono no esta a la vista.
