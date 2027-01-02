@@ -14,3 +14,5 @@ let gt=false;const caja=q('#dado-t'),dt=caja&&Dado.crea(q('#dado-t canvas'),'rub
 if(dt)dt.pon(20);viste('jabali');
 if(caja){const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();tiraT()}},{threshold:.8});o.observe(q('#dado-t'))}
 addEventListener('resize',()=>{if(!girando)dado.ajusta();if(dt&&!gt)dt.ajusta()});
+// La versión y el peso salen de lo que de verdad se descarga. Si GitHub no responde, queda lo escrito en la página.
+fetch('https://api.github.com/repos/arsenalpb/arsenalpb.github.io/releases/latest').then(r=>r.ok?r.json():0).then(d=>{const a=d&&d.assets&&d.assets.find(x=>x.name==='Arsenal-PB.apk'),v=a&&/^v(\d+\.\d+)$/.exec(d.tag_name);if(!v)return;q('#peso b').textContent='Versión '+v[1];q('#peso').lastChild.textContent='Gratis, unos '+Math.round(a.size/1e7)*10+' MB, desde Android 7'}).catch(()=>{});
