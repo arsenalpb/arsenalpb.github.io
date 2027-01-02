@@ -10,7 +10,7 @@ new IntersectionObserver(([e])=>{if(ahorra)return;if(e.isIntersecting&&v.getAttr
 const PIELES={rey:'granate',dragona:'granate',mago:'esmeraldo',hechicera:'amatista',conquistador:'bronce0',rayo:'zafiro',leones:'esmeraldo',arcoiris:'esmeraldo',aguas:'turquesa',jabali:'turquesa',halcon:'zafiro',nilo:'amatista',portal:'turquesa',tipazos:'rubi'},ms=quieto?0:1500;
 let dado,cara=20,girando=false;const viste=k=>{const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.dataset.sombra=.35;q('#dado').replaceChildren(c);dado=Dado.crea(c,PIELES[k],false);girando=false;dado.pon(cara)};
 q('#dado').onclick=()=>{if(girando)return;girando=true;const d=dado;cara=1+crypto.getRandomValues(new Uint32Array(1))[0]%20;q('#tira').textContent='…';d.rueda(cara,ms).then(()=>{if(d!==dado){q('#tira').textContent='Toca el dado';return}girando=false;q('#tira').textContent='Sacaste '+cara+(cara===20?', ¡el máximo!':'. Ahora tu rival');if(cara===20&&!quieto)d.brilla()})};
-const dt=Dado.crea(q('#dado-t canvas'),'rubi',false);let gt=false;const tiraT=()=>{if(gt)return;gt=true;dt.rueda(20,ms).then(()=>{gt=false;if(!quieto)dt.brilla(1400)})};q('#dado-t').onclick=tiraT;
-dt.pon(20);viste('jabali');
-{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();tiraT()}},{threshold:.8});o.observe(q('#dado-t'))}
-addEventListener('resize',()=>{if(!girando)dado.ajusta();if(!gt)dt.ajusta()});
+let gt=false;const caja=q('#dado-t'),dt=caja&&Dado.crea(q('#dado-t canvas'),'rubi',false),tiraT=()=>{if(gt)return;gt=true;dt.rueda(20,ms).then(()=>{gt=false;if(!quieto)dt.brilla(1400)})};if(caja)caja.onclick=tiraT;
+if(dt)dt.pon(20);viste('jabali');
+if(caja){const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();tiraT()}},{threshold:.8});o.observe(q('#dado-t'))}
+addEventListener('resize',()=>{if(!girando)dado.ajusta();if(dt&&!gt)dt.ajusta()});
